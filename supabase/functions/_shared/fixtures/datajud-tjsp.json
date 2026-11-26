@@ -1,0 +1,45 @@
+{
+  "took": 12,
+  "timed_out": false,
+  "hits": {
+    "total": { "value": 2, "relation": "eq" },
+    "hits": [
+      {
+        "_index": "api_publica_tjsp",
+        "_id": "TJSP_436_JE_10001_10023453920258260100",
+        "_source": {
+          "numeroProcesso": "10023453920258260100",
+          "classe": { "codigo": 436, "nome": "Procedimento do Juizado Especial Cível" },
+          "sistema": { "codigo": 1, "nome": "Outros" },
+          "formato": { "codigo": 1, "nome": "Eletrônico" },
+          "tribunal": "TJSP",
+          "dataHoraUltimaAtualizacao": "2026-11-24T03:41:00.000Z",
+          "grau": "JE",
+          "dataAjuizamento": "20250210000000",
+          "nivelSigilo": 0,
+          "orgaoJulgador": { "codigoMunicipioIBGE": 3550308, "codigo": 10001, "nome": "2ª Vara do Juizado Especial Cível - Central" },
+          "assuntos": [[{ "codigo": 10433, "nome": "Indenização por Dano Moral" }], { "codigo": 7771, "nome": "Atraso de voo" }],
+          "movimentos": [
+            { "codigo": 26, "nome": "Distribuição", "dataHora": "20250210103000", "complementosTabelados": [{ "codigo": 2, "valor": 1, "nome": "competência exclusiva", "descricao": "tipo_de_distribuicao_redistribuicao" }] },
+            { "codigo": 12266, "nome": "Citação", "dataHora": "2025-03-12T14:20:00.000Z" },
+            { "codigo": 11009, "nome": "Sentença publicada", "dataHora": "2026-11-24T03:41:00.000Z" }
+          ]
+        }
+      },
+      {
+        "_index": "api_publica_tjsp",
+        "_id": "TJSP_460_TR_20002_10023453920258260100",
+        "_source": {
+          "numeroProcesso": "10023453920258260100",
+          "classe": { "codigo": 460, "nome": "Recurso Inominado Cível" },
+          "grau": "TR",
+          "orgaoJulgador": { "codigo": 20002, "nome": "1ª Turma Recursal Cível" },
+          "movimentos": [
+            { "codigo": 12266, "nome": "Citação", "dataHora": "20250312112000" },
+            { "codigo": 26, "nome": "Distribuição", "dataHora": "2026-11-20T12:00:00.000Z" }
+          ]
+        }
+      }
+    ]
+  }
+}
