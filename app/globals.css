@@ -16,6 +16,7 @@
   --color-acento: #4f46e5;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
   --font-heading: var(--font-sans);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
@@ -60,6 +61,13 @@
 body {
   background: var(--color-fundo);
   color: var(--color-tinta);
+}
+
+/* a página só rola na vertical: clip (não hidden) corta o que vazar sem quebrar o header sticky,
+   e overscroll-x tira o "elástico" lateral do iOS. Scrollers internos (abas, tabelas) seguem rolando. */
+html, body {
+  overflow-x: clip;
+  overscroll-behavior-x: none;
 }
 
 html:has(.gaveta[open]) {
@@ -114,6 +122,27 @@ html:has(.gaveta[open]) {
   .aviso-ok { @apply rounded-lg border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-900; }
   .aviso-erro { @apply rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800; }
 
+  /* Landing: entrada do hero em cascata (vista uma vez, pode ter mais tempo que a UI) */
+  .entrar { animation: entrar 500ms var(--ease-out) both; animation-delay: var(--atraso, 0ms); }
+  /* revela ao rolar, sem JS; navegador sem suporte mostra tudo parado */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .revelar { animation: entrar linear both; animation-timeline: view(); animation-range: entry 0% entry 35%; }
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .entrar { animation-name: aparecer; }
+  }
+
+  .faq { interpolate-size: allow-keywords; }
+  .faq::details-content {
+    height: 0;
+    overflow: hidden;
+    transition: height 250ms var(--ease-out), content-visibility 250ms allow-discrete;
+  }
+  .faq[open]::details-content { height: auto; }
+  @media (prefers-reduced-motion: reduce) { .faq::details-content { transition: none; } }
+
   /* Gaveta mobile: <dialog> nativo dá foco preso, Esc e fundo inerte */
   .gaveta {
     margin: 0;
@@ -149,6 +178,9 @@ html:has(.gaveta[open]) {
     @starting-style { .gaveta[open] { opacity: 0; transform: none; } }
   }
 }
+
+@keyframes entrar { from { opacity: 0; transform: translateY(10px); } }
+@keyframes aparecer { from { opacity: 0; } }
 
 :root {
   --background: oklch(1 0 0);

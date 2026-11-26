@@ -21,7 +21,7 @@ export async function middleware(request: NextRequest) {
   // getClaims valida o JWT localmente (chaves ES256) e renova a sessão se expirada; getUser ia ao Auth a cada request
   const { data } = await supabase.auth.getClaims();
   const user = data?.claims;
-  const publica = PUBLICAS.some((p) => request.nextUrl.pathname.startsWith(p));
+  const publica = request.nextUrl.pathname === "/" || PUBLICAS.some((p) => request.nextUrl.pathname.startsWith(p));
   if (!user && !publica) {
     const url = request.nextUrl.clone();
     url.pathname = "/login";
